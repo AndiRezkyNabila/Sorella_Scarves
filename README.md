@@ -1,10 +1,17 @@
 # Sorella Scarves
 
-Sorella Scarves membantu pembeli memilih hijab berdasarkan kebutuhan dan anggaran, lalu memesan warna yang tersedia. Katalog dan rekomendasi bisa dibuka tanpa login. Setelah checkout, pembeli dan admin mengikuti pesanan dari pembayaran simulasi sampai barang diterima.
+Sorella Scarves adalah toko hijab dengan rekomendasi berdasarkan anggaran per hijab, acara, karakter bahan, dan warna. Pembeli juga bisa menyaring katalog berdasarkan bentuk hijab. Katalog dan rekomendasi bisa dibuka tanpa login; setelah checkout, pembeli dan admin mengikuti pesanan dari pembayaran simulasi sampai barang diterima.
 
 ## Menjalankan
 
-Dari folder UTS2 dengan Node.js 22.13 atau lebih baru (SQLite bawaan):
+Gunakan Node.js 22.13 atau lebih baru agar SQLite bawaan tersedia. Untuk mengambil proyek dari GitHub:
+
+```sh
+git clone https://github.com/AndiRezkyNabila/Sorella-Scarves.git
+cd Sorella-Scarves
+```
+
+Di folder proyek yang berisi `package.json`, pasang dependensi lalu jalankan toko:
 
 ```sh
 npm ci
@@ -16,7 +23,7 @@ Buka URL toko yang tercetak di terminal (default http://127.0.0.1:3100). Jika po
 ## Akun untuk demo
 
 - Pembeli: pilih **Masuk > Daftar pembeli**. Pendaftaran langsung memulai sesi. Untuk keluar, klik nama akun lalu **Keluar**. Setelah memilih warna di detail produk, login tidak menghilangkan pilihan tersebut.
-- Admin: jalankan `npm run admin` di terminal lokal dalam folder UTS2. Perintah ini membuat `admin@sorella.test` dengan kata sandi acak yang ditampilkan sekali. Simpan secara pribadi; jangan masukkan ke laporan atau Git. Perintah tidak akan mengganti kredensial admin yang sudah ada. Masuk lewat tombol **Masuk** di toko. Halaman `/admin` membuka antrean **Perlu dikirim** (semua pesanan lunas, terlama dulu); pilih **Pesanan terbaru** untuk melihat 50 transaksi terakhir dari semua status.
+- Admin: buka terminal lain di folder proyek dan jalankan `npm run admin`. Perintah ini membuat `admin@sorella.test` dengan kata sandi acak yang ditampilkan sekali. Simpan secara pribadi; jangan masukkan ke laporan atau Git. Perintah tidak akan mengganti kredensial admin yang sudah ada. Masuk lewat tombol **Masuk** di toko. Halaman `/admin` membuka antrean **Perlu dikirim** (semua pesanan lunas, terlama dulu); pilih **Pesanan terbaru** untuk melihat 50 transaksi terakhir dari semua status.
 - Akun dan sesi disimpan di `data/accounts.sqlite3`, di luar folder publik dan diabaikan Git. `SORELLA_DB` dapat menunjuk database demo lain; gunakan nilai yang sama untuk server dan perintah admin. Kata sandi disimpan sebagai hash scrypt dengan salt acak, token sesi disimpan sebagai hash, dan cookie sesi berlaku tujuh hari. Logout mencabut sesi di server.
 - Kaitan modul: **materi 1** memisahkan aturan akun dan penanganan HTTP; **materi 5** ditunjukkan dengan pembatasan akses berbasis peran; **materi 6** terlihat pada alur browser, layanan akun, dan penyimpanan SQLite. Login tidak membutuhkan microservice ketiga.
 
@@ -66,7 +73,7 @@ sequenceDiagram
 
 ## Demo UTS: satu pesanan, dua peran
 
-Siapkan akun pembeli dan admin di dua profil browser berbeda. Contoh angka berikut memakai katalog awal: Segi Empat Voal Rp70.000 (2 Hitam, 0 Sage), Pashmina Harian Rp55.000, dan Voal Premium Rp85.000. Jika data toko sudah berubah dan ingin berlatih dari kondisi awal, **jangan hapus database utama**. Dari folder UTS2, gunakan terminal baru untuk menjalankan demo terpisah:
+Siapkan akun pembeli dan admin di dua profil browser berbeda. Contoh angka berikut memakai katalog awal: Segi Empat Voal Rp70.000 (2 Hitam, 0 Sage), Pashmina Harian Rp55.000, dan Voal Premium Rp85.000. Jika data toko sudah berubah dan ingin berlatih dari kondisi awal, **jangan hapus database utama**. Buka terminal baru di folder proyek untuk menjalankan demo terpisah:
 
 ```sh
 export SORELLA_DB="$(mktemp -d)/demo.sqlite3"
@@ -79,7 +86,7 @@ Buka **URL toko yang tercetak di terminal demo**; port bisa berbeda dari toko ut
 1. **Tunjukkan cara memilih, bukan hanya hasil.** Pada Rekomendasi, isi Kuliah, Mudah dibentuk, harga maksimal `75000`, dan **biarkan warna kosong**. Segi Empat Voal tampil pertama pada **Paling cocok**; Pashmina Harian tampil pertama pada **Harga terendah**. Voal Premium tidak muncul pada keduanya. Lalu pilih Sage dan terapkan: Segi Empat Voal menawarkan Hitam sebagai alternatif, tidak otomatis memilihkannya.
 2. **Buat satu pesanan.** Pilih sendiri 1 Voal Hitam, masuk sebagai pembeli, dan isi alamat contoh. Tunjukkan Rp70.000 + ongkir Rp10.000 = **Rp80.000** sebelum menekan **Buat pesanan**. Catat nomor pesanan. Sebelum membayar, perbarui **Katalog & stok** di jendela admin: Hitam berubah dari 2 tersedia menjadi **1 tersedia dan 1 ditahan**.
 3. **Selesaikan dengan dua peran.** Pembeli menekan **Simulasikan pembayaran**. Admin membuka **Perlu dikirim**, memperbarui daftar, dan menandai nomor pesanan tadi **Dikirim**. Setelah pembeli memperbarui **Pesanan saya** dan menekan **Konfirmasi diterima**, kedua pihak dapat melihat **Selesai**. Stok Hitam tetap 1, bukan dikurangi sekali lagi.
-4. **Tutup dengan bukti yang sulit diperagakan manual.** Dari terminal lain, jalankan `npm test` di UTS2. Tunjukkan tes dua pembeli memperebutkan stok, batas waktu kedaluwarsa, serta katalog yang tetap tersedia setelah layanan rekomendasi berhenti. Tes menggunakan data sementara, bukan transaksi demo yang baru dibuat.
+4. **Tutup dengan bukti yang sulit diperagakan manual.** Dari terminal lain di folder proyek, jalankan `npm test`. Tunjukkan tes dua pembeli memperebutkan stok, batas waktu kedaluwarsa, serta katalog yang tetap tersedia setelah layanan rekomendasi berhenti. Tes menggunakan data sementara, bukan transaksi demo yang baru dibuat.
 
 ## Rincian fitur
 
