@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Area admin | Sorella Scarves</title><link rel="stylesheet" href="/css/shop.css"><link rel="stylesheet" href="/css/orders.css"><link rel="stylesheet" href="/css/admin-catalog.css"></head>
+<body><header><div class="container masthead"><a class="wordmark" href="/"><b>Sorella</b><span>SCARVES</span></a><a href="/">Kembali ke toko</a><button id="logout" class="header-action" type="button">Keluar</button></div></header>
+<main class="container finder"><h1>Area admin</h1><p>Akun pembeli terdaftar: <strong id="buyers">...</strong></p>
+<nav class="nav admin-nav" aria-label="Bagian dasbor"><a href="#pesanan" id="orders-tab" aria-current="page">Pesanan</a><a href="#katalog" id="catalog-tab">Katalog &amp; stok</a></nav>
+<section id="orders-panel" aria-labelledby="orders-tab">
+<div class="section-head"><h2>Pesanan</h2><button class="header-action" id="reload" type="button">Perbarui</button></div>
+<label class="queue-choice">Daftar pesanan <select id="order-queue"><option value="paid">Perlu dikirim</option><option value="recent">Pesanan terbaru</option></select></label>
+<p id="admin-message" role="status"></p><div id="admin-orders"></div></section>
+<section id="catalog-panel" aria-labelledby="catalog-tab" hidden>
+	<div class="section-head"><h2>Katalog &amp; stok</h2><div class="catalog-actions"><button type="button" id="refresh-catalog" title="Perbarui katalog" aria-label="Perbarui katalog"><i data-icon="refresh-cw"></i></button><button type="button" class="action primary" id="add-product" disabled><i data-icon="plus"></i> Tambah produk</button></div></div>
+	<p id="catalog-notice" role="status"></p><div class="catalog-scroll"><table class="inventory-table"><caption class="sr">Produk dan stok per warna</caption><thead><tr><th>Produk</th><th>Harga</th><th>Warna</th><th>Tersedia</th><th>Ditahan</th><th>Status</th><th><span class="sr">Tindakan</span></th></tr></thead><tbody id="catalog-rows"></tbody></table></div>
+</section></main>
+<dialog id="product-editor" aria-labelledby="editor-title"><form id="product-form">
+	<div class="editor-heading"><h2 id="editor-title">Produk</h2><button type="button" id="close-editor" aria-label="Tutup editor" title="Tutup editor"><i data-icon="x"></i></button></div>
+	<div class="product-inputs"><label>Nama produk<input name="name" required maxlength="80"></label><label>Harga per hijab (Rp)<input name="price" type="number" min="1" max="1000000000" required></label><label>Bentuk<select name="shape" required></select></label><label>Bahan<input name="material" required maxlength="80"></label></div>
+	<label class="form-label">Deskripsi<textarea name="description" maxlength="400" rows="2"></textarea></label>
+	<fieldset><legend>Acara</legend><div class="tag-options" id="occasion-options"></div></fieldset>
+	<fieldset><legend>Karakter bahan</legend><div class="tag-options" id="trait-options"></div></fieldset>
+	<fieldset><legend>Varian &amp; stok</legend><div id="variant-options"></div></fieldset>
+	<label><input name="active" type="checkbox"> Tampil di katalog pembeli</label>
+	<p id="editor-notice" role="status"></p><div class="catalog-actions"><button type="submit" class="action primary" id="save-product">Simpan produk</button><button type="button" class="action secondary" id="reload-editor" hidden>Muat data terbaru</button></div>
+</form></dialog>
+<script type="module" src="/js/admin-account.js"></script><script type="module" src="/js/admin-catalog.js"></script></body></html>

@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="id"><head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Pesanan saya | Sorella Scarves</title><link rel="stylesheet" href="/css/shop.css"><link rel="stylesheet" href="/css/orders.css">
+  <script type="module" src="/js/orders.js"></script>
+</head><body>
+  <header><div class="container masthead"><a class="wordmark" href="/"><b>Sorella</b><span>SCARVES</span></a><a class="all" href="/#katalog">Kembali ke katalog</a></div></header>
+  <main class="container order-page">
+    <div class="crumb"><a href="/">Beranda</a> / <a href="/pesanan.html">Pesanan saya</a></div>
+    <div class="order-heading"><h1 id="order-title">Pesanan saya</h1><button id="refresh-orders" type="button" class="header-action" hidden>Perbarui</button></div><p id="order-message" role="status"></p>
+    <form id="checkout" hidden>
+      <div class="order-product"><img id="item-image" alt="" width="136" height="136"><div><h2 id="item-name"></h2><p id="item-color"></p><strong id="item-price"></strong></div></div>
+      <label>Jumlah<input id="quantity" type="number" min="1" max="999" value="1" step="1" required></label>
+      <label>Alamat pengiriman<textarea id="address" autocomplete="street-address" maxlength="500" rows="3" required placeholder="Jalan, nomor rumah, kota, dan kode pos"></textarea></label>
+      <dl class="totals"><dt>Subtotal barang</dt><dd id="subtotal"></dd><dt>Ongkir per pesanan</dt><dd id="shipping"></dd><dt>Total pembayaran</dt><dd id="total"></dd></dl>
+      <small id="hold-note"></small><button id="place" class="action primary" type="submit">Buat pesanan</button>
+    </form>
+    <div id="receipts"></div>
+    <template id="receipt"><details class="receipt"><summary><span class="receipt-product"></span><span class="badge"></span></summary><div class="receipt-detail"><h2>Detail pesanan</h2><dl class="receipt-fields"></dl><p class="deadline"></p><div class="order-actions"><button type="button" class="action primary" data-action="pay">Simulasikan pembayaran</button><button type="button" class="action secondary" data-action="cancel">Batalkan pesanan</button><button type="button" class="action primary" data-action="receive">Konfirmasi diterima</button></div></div></details></template>
+    <p><a class="all" href="/#katalog">Lihat katalog <i data-icon="arrow-right"></i></a></p>
+  </main>
+</body></html>

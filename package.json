@@ -1,0 +1,19 @@
+{
+  "name": "sorella-scarves-uts",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "start": "node server/start.mjs",
+    "test": "node --test",
+    "admin": "node server/create-admin.mjs"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "express-rate-limit": "^8.0.0",
+    "lucide-static": "^0.468.0",
+    "swiper": "14.5.0"
+  }
+}

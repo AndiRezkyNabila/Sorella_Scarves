@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#753d56">
+  <title>Sorella Scarves | Koleksi Hijab</title>
+  <link rel="stylesheet" href="/vendor/swiper/swiper.css">
+  <link rel="stylesheet" href="/vendor/swiper/modules/effect-coverflow.css">
+  <link rel="stylesheet" href="/css/shop.css">
+  <link rel="stylesheet" href="/css/runway.css">
+  <script src="/js/shop.js" type="module"></script>
+</head>
+<body class="storefront">
+  <a class="skip" href="#main">Langsung ke konten</a>
+  <header>
+    <div class="container masthead">
+      <a class="wordmark" href="#beranda" aria-label="Sorella Scarves, beranda"><b>Sorella</b><span>SCARVES</span></a>
+      <form id="search" role="search"><label class="sr" for="keyword">Cari koleksi hijab</label><input id="keyword" name="q" type="search" placeholder="Cari hijab, warna, atau bahan..." maxlength="120"><button aria-label="Cari produk" title="Cari produk"><i data-icon="search"></i></button></form>
+      <button class="header-action" id="account-button" type="button" title="Akun Sorella"><i data-icon="user-round"></i><span>Masuk</span></button>
+    </div>
+    <div class="nav-border"><nav class="container nav" aria-label="Navigasi utama">
+      <details id="categories"><summary><i data-icon="layout-grid"></i> Kategori <i data-icon="chevron-down"></i></summary><div class="menu"><a href="#katalog?shape=Segi+empat">Segi empat</a><a href="#katalog?shape=Pashmina">Pashmina</a></div></details>
+      <a href="#beranda" data-view="beranda">Beranda</a><a href="#katalog" data-view="katalog">Katalog</a><a href="#rekomendasi" data-view="rekomendasi">Rekomendasi</a>
+      <a href="/pesanan.html" id="orders-link" hidden>Pesanan saya</a>
+    </nav></div>
+  </header>
+  <main id="main" tabindex="-1">
+    <div class="container showcase" id="home">
+      <section class="hero" aria-labelledby="brand-title">
+        <img src="/images/banner-sorella-cutout.png" alt="Hijab motif bernuansa mawar, abu-abu, dan krem saat dikenakan" fetchpriority="high" width="508" height="623">
+        <div class="hero-copy"><small>Koleksi hijab</small><h1 id="brand-title" aria-label="Sorella Scarves"><span class="brand-line" aria-hidden="true"><span>Sorella</span></span><span class="brand-line" aria-hidden="true"><em>Scarves</em></span></h1><a class="action light" href="#rekomendasi">Cari rekomendasi <i data-icon="arrow-right"></i></a></div>
+      </section>
+      <div class="shortcuts" aria-label="Pintasan koleksi">
+        <a href="#katalog?shape=Segi+empat"><img src="/images/voal-premium-sage-cutout.png" alt=""><i data-icon="arrow-up-right"></i><span>Segi empat</span></a>
+        <a href="#katalog?shape=Pashmina"><img src="/images/pashmina-sage-cutout.png" alt=""><i data-icon="arrow-up-right"></i><span>Pashmina</span></a>
+        <a href="#rekomendasi?occasion=Kuliah"><img src="/images/pashmina-sage-cutout.png" alt=""><i data-icon="arrow-up-right"></i><span>Untuk kuliah</span></a>
+        <a href="#rekomendasi?occasion=Kerja"><img src="/images/voal-hitam-cutout.png" alt=""><i data-icon="arrow-up-right"></i><span>Untuk kerja</span></a>
+        <a href="#rekomendasi?trait=Mudah+dibentuk"><img src="/images/voal-hitam-cutout.png" alt=""><i data-icon="arrow-up-right"></i><span>Mudah dibentuk</span></a>
+        <a href="#rekomendasi?trait=Jatuh+lembut"><img src="/images/pashmina-sage-cutout.png" alt=""><i data-icon="arrow-up-right"></i><span>Jatuh lembut</span></a>
+      </div>
+    </div>
+    <section id="runway" class="runway" hidden aria-labelledby="runway-heading" aria-roledescription="karusel">
+      <div class="container">
+        <h2 id="runway-heading">Runway koleksi <small>Sorella Scarves</small></h2>
+        <div class="runway-stage">
+          <div class="swiper" id="runway-track" tabindex="0" role="group" aria-label="Foto koleksi"><div class="swiper-wrapper"></div></div>
+        </div>
+        <div class="runway-footer">
+          <div class="runway-caption" aria-live="polite" aria-atomic="true"><small data-count></small><h3 data-name></h3><span data-variant></span> <strong data-price></strong></div>
+          <div class="runway-controls"><button type="button" data-step="-1" aria-label="Produk sebelumnya" title="Produk sebelumnya" aria-controls="runway-track"><i data-icon="arrow-left"></i></button><button type="button" data-step="1" aria-label="Produk berikutnya" title="Produk berikutnya" aria-controls="runway-track"><i data-icon="arrow-right"></i></button></div>
+        </div>
+      </div>
+    </section>
+    <template id="runway-slide"><div class="swiper-slide" role="group" aria-roledescription="slide"><span class="runway-number" aria-hidden="true"></span><img alt="" decoding="async"><div class="runway-label"><strong></strong><span aria-hidden="true"></span></div></div></template>
+    <section id="finder" class="container finder" hidden aria-labelledby="finder-heading">
+      <div class="crumb"><a href="#beranda">Beranda</a> / Rekomendasi</div><h1 id="finder-heading">Rekomendasi hijab</h1>
+      <form id="criteria">
+        <label>Acara<select name="occasion"><option value="">Semua acara</option><option>Kuliah</option><option>Kerja</option><option>Santai</option><option>Formal</option></select></label>
+        <label>Karakter bahan<select name="trait"><option value="">Semua karakter</option><option>Mudah dibentuk</option><option>Ringan</option><option>Jatuh lembut</option></select></label>
+        <label>Warna pilihan<select name="color"><option value="">Semua warna</option><option>Sage</option><option>Hitam</option></select></label>
+        <label>Harga maksimal per hijab<span class="money"><span>Rp</span><input name="budget" type="text" inputmode="numeric" placeholder="Tanpa batas" title="Contoh: 75000 atau 75.000"></span></label>
+        <button class="action primary">Tampilkan hasil <i data-icon="arrow-right"></i></button>
+        <a class="reset" href="#rekomendasi" id="reset-criteria">Reset</a>
+      </form>
+    </section>
+    <section class="collection" aria-labelledby="collection-title"><div class="container">
+      <div class="crumb" id="catalog-crumb" hidden><a href="#beranda">Beranda</a> / Katalog</div>
+      <div class="section-head"><h2 id="collection-title">Koleksi <em>Sorella</em></h2><a class="all" id="see-all" href="#katalog">Lihat semua <i data-icon="arrow-right"></i></a></div>
+      <div class="tools"><div class="filters" id="shapes" aria-label="Filter bentuk"><a data-shape="" href="#katalog">Semua</a><a data-shape="Segi empat" href="#katalog?shape=Segi+empat">Segi empat</a><a data-shape="Pashmina" href="#katalog?shape=Pashmina">Pashmina</a></div><span class="count" id="count" aria-live="polite"></span><label class="sort"><i data-icon="arrow-up-down"></i><span class="sr">Urutkan produk</span><select id="sort"><option value="match">Urutan koleksi</option><option value="price">Harga terendah</option></select></label></div>
+      <div class="grid" id="products" aria-busy="true"></div>
+      <div class="status" id="status" role="status">Memuat koleksi...</div>
+    </div></section>
+    <div class="container edits" id="edits">
+      <a href="#katalog?shape=Segi+empat"><img src="/images/voal-hitam-cutout.png" alt=""><span>Koleksi<br><strong>Segi empat</strong></span><i data-icon="arrow-right"></i></a>
+      <a href="#katalog?shape=Pashmina"><img src="/images/pashmina-sage-cutout.png" alt=""><span>Koleksi<br><strong>Pashmina</strong></span><i data-icon="arrow-right"></i></a>
+    </div>
+  </main>
+  <footer><div class="container"><a class="footer-name" href="#beranda">Sorella Scarves</a><a href="#katalog">Katalog</a><a href="#rekomendasi">Rekomendasi</a><a class="up" href="#main" id="up" aria-label="Kembali ke atas" title="Kembali ke atas"><i data-icon="arrow-up"></i></a></div></footer>
+  <template id="card">
+    <article class="card">
+      <button class="photo" type="button"><img alt="" width="800" height="800"><span class="photo-action"><i data-icon="arrow-up-right"></i></span></button>
+      <div class="card-info">
+        <h3></h3><div class="card-meta"><span class="shape"></span><span class="color-name"></span></div>
+        <p class="reasons" hidden></p><p class="notice" hidden></p>
+        <div class="card-bottom"><strong class="price"></strong><button class="detail" type="button">Lihat detail <i data-icon="arrow-right"></i></button></div>
+      </div>
+    </article>
+  </template>
+  <dialog id="detail-dialog" aria-labelledby="detail-name"><button class="close" id="close-detail" title="Tutup detail" aria-label="Tutup detail"><i data-icon="x"></i></button><div class="detail-grid"><img id="detail-photo" alt="" width="800" height="800"><div class="detail-body"><small id="detail-shape"></small><h2 id="detail-name"></h2><strong id="detail-price"></strong><p id="detail-description"></p><p id="detail-traits"></p><h3>Warna &amp; stok</h3><div id="detail-variants"></div><p id="selection" role="status"></p><button type="button" id="selection-login" class="action primary" hidden>Masuk ke akun pembeli</button></div></div></dialog>
+  <dialog id="account-dialog" aria-labelledby="account-title">
+    <button class="close" id="account-close" type="button" aria-label="Tutup akun" title="Tutup akun"><i data-icon="x"></i></button>
+    <h2 id="account-title">Masuk ke Sorella</h2>
+    <div id="auth-modes" class="auth-modes" role="group" aria-label="Pilihan akun"><button type="button" data-mode="login" aria-pressed="true">Masuk</button><button type="button" data-mode="register" aria-pressed="false">Daftar pembeli</button></div>
+    <form id="auth-form">
+      <label id="name-label" hidden>Nama pembeli<input name="name" autocomplete="name" maxlength="80" disabled></label>
+      <label>Email<input name="email" type="email" autocomplete="email" required maxlength="254"></label>
+      <label>Kata sandi<input name="password" type="password" autocomplete="current-password" required maxlength="128"></label>
+      <small id="password-hint" hidden>Gunakan 8 sampai 128 karakter.</small>
+      <button id="auth-submit" class="action primary" type="submit">Masuk</button>
+    </form>
+    <div id="profile" hidden><p id="profile-email"></p><p id="profile-role"></p><div class="profile-actions"><a class="action primary" href="/admin" id="admin-link" hidden>Buka area admin</a><button id="logout-button" type="button" class="header-action">Keluar</button></div></div>
+    <p id="auth-message" role="status"></p>
+  </dialog>
+  <noscript>Aktifkan JavaScript untuk melihat katalog dan rekomendasi.</noscript>
+</body></html>

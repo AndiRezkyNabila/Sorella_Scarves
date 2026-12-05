@@ -1,0 +1,27 @@
+.runway { padding-block: 18px 20px; background: #faf7f8; }
+.runway .container { max-width: 1100px; }
+.runway h2 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin: 0 0 12px; font: italic 34px/1.1 var(--display); color: var(--plum); }
+.runway h2 small { font: 650 13px/1.4 'Avenir Next', Avenir, sans-serif; color: #644653; }
+.runway-stage { padding-block: 24px; overflow: hidden; border-block: 1px solid #dac5cf; border-radius: 5px; background: repeating-linear-gradient(90deg,#ede4e9 0 58px,#f4edf1 59px 60px); }
+.runway .swiper { width: 100%; height: 238px; overflow: visible; }
+.runway .swiper:focus-visible { outline: 2px solid var(--plum); outline-offset: 3px; }
+.runway .swiper-slide { position: relative; width: min(40%,210px); min-width: 0; overflow: hidden; border: 5px solid white; border-radius: 6px; background: #e0c8d5; box-shadow: 0 5px 16px #39253624; }
+.runway .swiper-slide:nth-child(3n+2) { background: #d6e2e9; } .runway .swiper-slide:nth-child(3n) { background: #e2e7df; }
+.runway-number { position: absolute; top: 6px; left: 9px; color: #5a3a4a; font-size: 12px; font-weight: 700; }
+.runway .swiper-slide img { position: absolute; inset: 0; width: 100%; height: 100%; padding: 24px 16px 44px; object-fit: contain; filter: drop-shadow(2px 4px 4px #32262a22); }
+.runway-label { position: absolute; inset: auto 0 0; display: flex; align-items: center; justify-content: space-between; gap: 4px; padding: 6px 8px; background: #fffafc; font-size: 13px; }
+.runway-label strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.runway-label span { width: 10px; height: 10px; border-radius: 50%; flex: none; }
+.runway-footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 12px; }
+.runway-caption { min-width: 0; overflow-wrap: anywhere; font-size: 13px; } .runway-caption small { color: #644653; font-weight: 650; font-size: 12px; }
+.runway-caption h3 { margin: 2px 0; font-size: 18px; } .runway-caption strong { margin-left: 4px; }
+.runway-controls { display: flex; flex: none; gap: 6px; }
+.runway-controls button { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid #cfb7c3; border-radius: 5px; background: white; color: var(--plum); }
+.runway-controls button:is(:hover,:focus-visible) { background: var(--blush); } .runway [data-icon=arrow-left] { --icon: url('/icons/arrow-left.svg'); }
+@media (max-width: 640px) {
+  .runway { padding-block: 14px 16px; } .runway h2 { font-size: 26px; } .runway h2 small { font-size: 12px; }
+  .runway .swiper { height: 196px; } .runway-stage { padding-block: 16px; } .runway .swiper-slide { border-width: 3px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .runway .swiper-slide { transform: none !important; } .runway .swiper-wrapper, .runway .swiper-slide { transition-duration: 0ms !important; }
+}

@@ -1,0 +1,28 @@
+.order-page { max-width: 720px; padding-block: 26px 50px; }
+.order-heading, .queue-choice { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.order-heading { justify-content: space-between; } .queue-choice { margin-block: 14px; }
+.queue-choice select { background: white; border: 1px solid var(--line); border-radius: 4px; padding: 6px; }
+.ship-order { margin-block: 12px; } #admin-message { overflow-wrap: anywhere; }
+.order-page h1 { font: 36px/1.15 var(--display); color: var(--plum); margin: 12px 0 24px; }
+.order-page h2 { font: 24px/1.2 var(--display); margin: 4px 0 10px; }
+#order-message, .deadline { color: var(--plum); }
+#order-message:empty, .deadline:empty { display: none; }
+#checkout { display: grid; gap: 16px; }
+.order-product { display: flex; align-items: center; gap: 18px; }
+.order-product img { width: 112px; height: 112px; border-radius: 5px; object-fit: contain; }
+.order-product p { margin: 4px 0; }
+#checkout label { display: grid; gap: 5px; font-weight: 600; }
+#checkout input, #checkout textarea { padding: 9px; border: 1px solid var(--line); border-radius: 5px; width: 100%; font: inherit; color: inherit; }
+#checkout input { max-width: 105px; } #checkout textarea { resize: vertical; }
+.totals, .receipt-fields { display: grid; grid-template-columns: auto minmax(0,1fr); gap: 9px 16px; margin: 0; }
+.totals { border-block: 1px solid var(--line); padding: 14px 0; }
+.totals dd { text-align: right; } .totals :nth-last-child(-n+2) { font-weight: 700; }
+.receipt-fields dd, .totals dd { margin: 0; overflow-wrap: anywhere; white-space: pre-line; }
+#place { justify-self: start; } :is(#place,.order-actions button):disabled { opacity: .55; cursor: not-allowed; }
+.receipt { border-bottom: 1px solid var(--line); }
+.receipt summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 2px; font-weight: 600; }
+.badge { background: var(--blush); color: var(--plum); font-size: 13px; padding: 4px 8px; border-radius: 4px; }
+.receipt-detail { padding: 6px 0 18px; } .receipt-fields dt, #hold-note { color: var(--muted); }
+.order-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.action.secondary { background: white; border-color: var(--line); color: var(--plum); }
+@media (max-width: 500px) { .order-page h1 { font-size: 28px; } .receipt-fields { grid-template-columns: minmax(0,1fr); gap: 2px; } .receipt-fields dd { margin-bottom: 7px; } }
